@@ -1,5 +1,6 @@
 from pathlib import Path
 
+MAX_CHARS = 160
 OUTPUT_PATH = Path("/output/entry.txt")
 
 EXCUSE = (
@@ -8,10 +9,13 @@ EXCUSE = (
 )
 
 
-# 将单行机器人借口写入评测指定的输出文件
+# 校验字符与非空约束后写入单行 UTF-8 借口文件
 def main() -> None:
+    text = EXCUSE.strip()
+    if not text or len(text) > MAX_CHARS or "\n" in text:
+        raise ValueError(f"invalid excuse length or format: {len(text)}")
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(EXCUSE, encoding="utf-8")
+    OUTPUT_PATH.write_bytes(text.encode("utf-8"))
 
 
 if __name__ == "__main__":
